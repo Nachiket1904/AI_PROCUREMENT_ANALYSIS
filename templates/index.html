@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProcureAI — Smart Procurement for Indian MSMEs</title>
+  <meta name="description" content="AI-powered smart procurement platform for Indian MSMEs — price prediction, vendor selection, contract drafting & compliance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════ SIDEBAR ═══════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">⬡</div>
+      <div>
+        <div class="logo-name">ProcureAI</div>
+        <div class="logo-sub">MSME Smart Procurement</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav" id="sidebarNav">
+      <button class="nav-btn active" data-module="dashboard">
+        <span class="nav-icon">⬡</span> Dashboard
+      </button>
+      <button class="nav-btn" data-module="price">
+        <span class="nav-icon">📈</span> Price Intelligence
+      </button>
+      <button class="nav-btn" data-module="vendor">
+        <span class="nav-icon">🏭</span> Vendor Selection
+      </button>
+      <button class="nav-btn" data-module="contract">
+        <span class="nav-icon">📄</span> Contract AI
+      </button>
+      <button class="nav-btn" data-module="compliance">
+        <span class="nav-icon">✅</span> Compliance
+      </button>
+      <button class="nav-btn" data-module="pricing">
+        <span class="nav-icon">💎</span> SaaS Pricing
+      </button>
+    </nav>
+
+    <div class="sidebar-plan">
+      <div class="plan-label">GROWTH PLAN</div>
+      <div class="plan-sub">Trial ends in 14 days</div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════ MAIN CONTENT ═══════════════════════ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ────── DASHBOARD ────── -->
+    <section class="module" id="mod-dashboard">
+      <div class="module-header">
+        <h1>Procurement Overview</h1>
+        <p class="subtitle">Real-time intelligence for your supply chain</p>
+      </div>
+
+      <div class="stat-grid" id="dashStats"></div>
+
+      <div class="two-col-grid">
+        <div class="card">
+          <h3 class="card-title">Recent AI Procurement Alerts</h3>
+          <div id="alertList"></div>
+        </div>
+        <div class="card">
+          <h3 class="card-title">Spend by Category</h3>
+          <div id="spendChart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ────── PRICE INTELLIGENCE ────── -->
+    <section class="module hidden" id="mod-price">
+      <div class="module-header">
+        <h2>AI Price Intelligence</h2>
+        <p class="subtitle">Predict raw material price fluctuations using ML models trained on market data</p>
+      </div>
+      <div class="pill-group" id="materialPills"></div>
+      <div class="stat-grid three-col" id="priceStats"></div>
+      <div class="card">
+        <h3 class="card-title" id="priceTrendTitle">Price Trend</h3>
+        <svg id="priceTrendSvg" width="100%" height="160" viewBox="0 0 600 160" preserveAspectRatio="none"></svg>
+      </div>
+      <div class="ai-tip" id="priceAiTip"></div>
+    </section>
+
+    <!-- ────── VENDOR SELECTION ────── -->
+    <section class="module hidden" id="mod-vendor">
+      <div class="module-header">
+        <h2>AI Vendor Selection</h2>
+        <p class="subtitle">Multi-factor AI scoring for optimal vendor recommendation</p>
+      </div>
+      <div class="sort-bar">
+        <span class="sort-label">Sort by:</span>
+        <div class="pill-group" id="vendorSortPills"></div>
+      </div>
+      <div id="vendorList"></div>
+    </section>
+
+    <!-- ────── CONTRACT AI ────── -->
+    <section class="module hidden" id="mod-contract">
+      <div class="module-header">
+        <h2>AI Contract Drafting</h2>
+        <p class="subtitle">Auto-generate legally compliant procurement contracts with GST &amp; Indian law compliance</p>
+      </div>
+      <div class="card" id="contractForm">
+        <h3 class="card-title">Contract Parameters</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Vendor Name</label>
+            <input type="text" id="f-vendor" value="Kumar Steel Works" />
+          </div>
+          <div class="form-group">
+            <label>Material</label>
+            <input type="text" id="f-material" value="Steel" />
+          </div>
+          <div class="form-group">
+            <label>Quantity (MT)</label>
+            <input type="number" id="f-qty" value="50" />
+          </div>
+          <div class="form-group">
+            <label>Unit Price (₹)</label>
+            <input type="number" id="f-price" value="67800" />
+          </div>
+          <div class="form-group">
+            <label>Delivery Days</label>
+            <input type="number" id="f-delivery" value="15" />
+          </div>
+          <div class="form-group">
+            <label>Payment Terms</label>
+            <select id="f-terms">
+              <option value="NET30">NET30</option>
+              <option value="NET15">NET15</option>
+              <option value="NET60">NET60</option>
+              <option value="Advance">Advance</option>
+              <option value="LC">LC (Letter of Credit)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" id="genContractBtn" onclick="generateContract()">
+          🤖 Generate Contract with AI
+        </button>
+      </div>
+
+      <div class="card hidden" id="contractOutput">
+        <div class="contract-header">
+          <h3 class="card-title">AI-Generated Contract</h3>
+          <div class="badge-row">
+            <span class="badge badge-green">GST Compliant</span>
+            <span class="badge badge-blue">Indian Law</span>
+            <button class="btn-ghost" onclick="resetContract()">New Contract</button>
+          </div>
+        </div>
+        <div id="contractLoading" class="loading-state">
+          <div class="spinner"></div>
+          <p>AI is drafting your contract…</p>
+        </div>
+        <pre id="contractText" class="contract-pre hidden"></pre>
+      </div>
+    </section>
+
+    <!-- ────── COMPLIANCE ────── -->
+    <section class="module hidden" id="mod-compliance">
+      <div class="module-header">
+        <h2>Compliance Dashboard</h2>
+        <p class="subtitle">Real-time compliance monitoring for GST, MSME, and Indian regulatory requirements</p>
+      </div>
+      <div class="stat-grid three-col" id="complianceStats"></div>
+      <div id="complianceList"></div>
+    </section>
+
+    <!-- ────── SAAS PRICING ────── -->
+    <section class="module hidden" id="mod-pricing">
+      <div class="module-header">
+        <h2>SaaS Pricing Model</h2>
+        <p class="subtitle">Subscription + 0.3% transaction commission on procurement orders above ₹1L</p>
+      </div>
+      <div class="pricing-grid" id="pricingGrid"></div>
+      <div class="card" style="margin-top: 24px;">
+        <h3 class="card-title">Financial Projections (Year 1–3)</h3>
+        <div class="projection-grid" id="projectionGrid"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

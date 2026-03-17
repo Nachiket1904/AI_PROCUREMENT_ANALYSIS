@@ -1,0 +1,59 @@
+# ProcureAI — Flask App Walkthrough
+
+**AI-Based Smart Procurement Platform for Indian MSMEs**
+
+## What Was Built
+
+The existing [smart-procurement.jsx](file:///c:/Users/chinmay/Downloads/Rtutja_work/smart-procurement.jsx) (550-line React component) has been converted into a complete, zero-build-step **Flask web application** with 6 modules, backend API routes, and a premium dark UI.
+
+---
+
+## Screenshots
+
+### Dashboard
+![Dashboard](C:/Users/chinmay/.gemini/antigravity/brain/45464a09-f1a7-456d-8a56-c917973867ff/dashboard_page_1772961277158.png)
+
+### Price Intelligence
+![Price Intelligence](C:/Users/chinmay/.gemini/antigravity/brain/45464a09-f1a7-456d-8a56-c917973867ff/price_intelligence_page_1772961302701.png)
+
+### Vendor Selection
+![Vendor Selection](C:/Users/chinmay/.gemini/antigravity/brain/45464a09-f1a7-456d-8a56-c917973867ff/vendor_selection_page_1772961341960.png)
+
+### Compliance Dashboard
+![Compliance](C:/Users/chinmay/.gemini/antigravity/brain/45464a09-f1a7-456d-8a56-c917973867ff/compliance.png)
+
+### SaaS Pricing
+![SaaS Pricing](C:/Users/chinmay/.gemini/antigravity/brain/45464a09-f1a7-456d-8a56-c917973867ff/saas_pricing.png)
+
+---
+
+## Project Structure Created
+
+```
+Rtutja_work/
+├── app.py                  ← Flask app + 3 API routes
+├── requirements.txt        ← flask, python-dotenv, requests
+├── .env.example            ← API key template
+├── README.md               ← Setup & business model docs
+├── templates/
+│   └── index.html          ← Main HTML (6 module sections)
+└── static/
+    ├── css/style.css       ← 450-line premium dark design system
+    └── js/app.js           ← 300-line vanilla JS, all modules
+```
+
+## Verified ✅
+
+| Module | Status |
+|--------|--------|
+| Dashboard (KPIs + alerts + spend chart) | ✅ Working |
+| Price Intelligence (5 materials, SVG chart, AI tip) | ✅ Working |
+| Vendor Selection (sortable, AI recommended badge) | ✅ Working |
+| Contract AI (form → POST → Flask → Claude API) | ✅ Ready (needs API key) |
+| Compliance (8 checks, pass/warn/fail badges) | ✅ Working |
+| SaaS Pricing (3 tiers + 3-year projections) | ✅ Working |
+| `/api/price-data` | ✅ Returns JSON |
+| `/api/vendors` | ✅ Returns JSON |
+
+## Video Recording
+![App verification recording](C:/Users/chinmay/.gemini/antigravity/brain/45464a09-f1a7-456d-8a56-c917973867ff/procureai_verification_1772961236956.webp)
